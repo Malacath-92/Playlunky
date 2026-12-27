@@ -175,6 +175,8 @@ jobs:
     name: Release
     runs-on: windows-2022
 
+    needs: build
+
     steps:
       - name: Download Artifacts
         uses: actions/download-artifact@v5
