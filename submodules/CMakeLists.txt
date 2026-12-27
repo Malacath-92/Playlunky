@@ -24,7 +24,7 @@ function(add_subdirectory_with_folder _folder_name _folder)
             set_target_properties(${_target} PROPERTIES
                 FOLDER "${_folder_name}/${_current_folder_name}")
 
-            if(NOT _target_type STREQUAL "UTILITY")
+            if(NOT _target_type STREQUAL "UTILITY" NOT _folder MATCHES "overlunky$")
                 target_compile_options(${_target} PRIVATE
                     "/W0")
             endif()
@@ -110,7 +110,7 @@ if(NOT EXISTS "${OVERLUNKY_SOURCE_DIR}/CMakeLists.txt")
 endif()
 
 message(STATUS "Using overlunky sources from '${OVERLUNKY_SOURCE_DIR}'")
-add_subdirectory_with_folder("3rd_party" "${OVERLUNKY_SOURCE_DIR}" overlunky)
+add_subdirectory_with_folder("3rd_party" "${OVERLUNKY_SOURCE_DIR}")
 
 # --------------------------------------------------
 # force imgui to use a big wchar (for emojis)
