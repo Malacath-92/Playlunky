@@ -110,7 +110,9 @@ jobs:
           git status
           git config user.email "autobuilder@github.com"
           git config user.name "Autobuilder"
-          git pull origin main
+          git remote add mal git@github.com:Malacath-92/overlunky.git
+          git fetch mal
+          git reset --hard mal/main
           git submodule update --init --recursive
 
       - uses: actions/setup-python@v2
