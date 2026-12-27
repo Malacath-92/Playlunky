@@ -24,10 +24,28 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - run: "echo Last nightly PL sha: ${{ fromJson(steps.check_last_run.outputs.data).workflow_runs[0].head_sha }}"
+      - name: Resolve SHAs
+        id: get_shas
+        run: |
+          CURRENT_SHA="${{ fromJson(steps.check_last_run.outputs.data).workflow_runs[0].head_sha }}"
+          LAST_SHA="${{ github.sha }}"
+
+          echo "current_sha=$CURRENT_SHA" >> "$GITHUB_OUTPUT"
+          echo "last_sha=$LAST_SHA" >> "$GITHUB_OUTPUT"
+
+      - id: eval
+        run: |
+          if [ "${{ steps.get_shas.outputs.current_sha }}" != "${{ steps.get_shas.outputs.last_sha }}" ]; then
+            echo "needs_rebuild=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "needs_rebuild=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - run: "echo Last nightly PL sha: ${{ steps.get_shas.outputs.last_sha }}"
+      - run: "echo Current PL sha: ${{ steps.get_shas.outputs.current_sha }}"
 
     outputs:
-      last_sha: ${{ fromJson(steps.check_last_run.outputs.data).workflow_runs[0].head_sha }}
+      needs_rebuild: ${{ steps.eval.outputs.needs_rebuild }}
 
   check_ol:
   
@@ -36,7 +54,7 @@ jobs:
 
     needs: [check_pl]
     if: github.event_name != 'workflow_dispatch' ||
-      needs.check_pl.outputs.last_sha == github.head_sha
+      !needs.check_pl.outputs.needs_rebuild
 
     steps:
       - uses: octokit/request-action@v2.x
@@ -57,7 +75,7 @@ jobs:
         id: get_shas
         run: |
           CURRENT_SHA="${{ fromJson(steps.ol_head.outputs.data).sha }}"
-          LAST_SHA=$(cat .last-sub-sha 2>/dev/null || echo "")
+          LAST_SHA=$(cat .last-sub-sha 2>/dev/null || echo "<none>")
 
           echo "current_sha=$CURRENT_SHA" >> "$GITHUB_OUTPUT"
           echo "last_sha=$LAST_SHA" >> "$GITHUB_OUTPUT"
@@ -83,7 +101,7 @@ jobs:
 
     needs: [check_pl, check_ol]
     if: github.event_name == 'workflow_dispatch' ||
-      needs.check_pl.outputs.last_sha != github.sha ||
+      needs.check_pl.outputs.needs_rebuild ||
       needs.check_ol.outputs.needs_rebuild
 
     steps:
