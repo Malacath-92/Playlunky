@@ -189,7 +189,7 @@ jobs:
           tar -a -c -f ../playlunky_nightly.zip *
 
       - name: Upload Artifact
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@v7
         with:
           name: nightly-artifact
           path: playlunky_nightly.zip
@@ -199,12 +199,10 @@ jobs:
           cd submodules/overlunky 
           git rev-parse HEAD > "${{ github.workspace }}/.built-ol-sha"
           
-      - uses: actions/upload-artifact@v4
-        if: matrix.os == 'ubuntu-latest'
+      - uses: actions/upload-artifact@v7
         with:
           name: built-ol-sha
           path: .built-ol-sha
-          retention-days: 2
 
   save_old_sha:
     
@@ -215,7 +213,7 @@ jobs:
     if: success()
 
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: built-ol-sha
 
@@ -235,7 +233,7 @@ jobs:
 
     steps:
       - name: Download Artifacts
-        uses: actions/download-artifact@v5
+        uses: actions/download-artifact@v8
         with:
           path: .
           pattern: nightly-artifact
