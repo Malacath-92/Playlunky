@@ -14,8 +14,6 @@ jobs:
     name: Check for new PL Code
     runs-on: 'ubuntu-latest'
 
-    if: github.event_name != 'workflow_dispatch'
-
     steps:
       - uses: octokit/request-action@v2.x
         id: check_last_run
@@ -51,10 +49,6 @@ jobs:
   
     name: Check for new OL Code
     runs-on: 'ubuntu-latest'
-
-    needs: [check_pl]
-    if: github.event_name != 'workflow_dispatch' &&
-      !needs.check_pl.outputs.needs_rebuild
 
     steps:
       - uses: octokit/request-action@v2.x
