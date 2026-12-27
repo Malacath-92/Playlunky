@@ -15,7 +15,7 @@ jobs:
     runs-on: 'ubuntu-latest'
 
     steps:
-      - uses: octokit/request-action@v3
+      - uses: octokit/request-action@v2
         id: check_last_run
         with:
           route: GET /repos/${{github.repository}}/actions/workflows/Nightly.yml/runs?per_page=1&status=completed
@@ -51,7 +51,7 @@ jobs:
     runs-on: 'ubuntu-latest'
 
     steps:
-      - uses: octokit/request-action@v3
+      - uses: octokit/request-action@v2
         id: ol_head
         with:
           route: GET /repos/spelunky-fyi/Overlunky/commits/main
