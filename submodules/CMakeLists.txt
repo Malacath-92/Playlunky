@@ -24,7 +24,7 @@ function(add_subdirectory_with_folder _folder_name _folder)
             set_target_properties(${_target} PROPERTIES
                 FOLDER "${_folder_name}/${_current_folder_name}")
 
-            if(NOT _target_type STREQUAL "UTILITY" NOT _folder MATCHES "overlunky$")
+            if(NOT _target_type STREQUAL "UTILITY" AND NOT _folder MATCHES "overlunky$")
                 target_compile_options(${_target} PRIVATE
                     "/W0")
             endif()
