@@ -166,10 +166,17 @@ jobs:
             c:/.conan2
           key: ${{ steps.cache-conan.outputs.cache-primary-key }}
 
+      - name: Zero ccache stats
+        run: ccache -z
+
       - name: Build
         run: |
           cd build
           cmake --build . --config Release
+
+      - name: Show ccache stats
+        if: always()
+        run: ccache -s
 
       - name: Install
         run: |
