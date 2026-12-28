@@ -33,12 +33,14 @@
 
 #include <spel2.h>
 
+#include <imgui.h>
 #include <Windows.h>
+#include <zip.h>
+
 #include <filesystem>
 #include <fstream>
 #include <map>
 #include <unordered_map>
-#include <zip.h>
 
 static constexpr ctll::fixed_string s_DmLevel{ "Data/Levels/Arena/dm([0-9]-[0-9])\\.lvl" };
 static constexpr ctll::fixed_string s_ColorTextureRule{ ".*_col\\.(dds|bmp|dib|jpeg|jpg|jpe|jp2|png|webp|pbm|pgm|ppm|sr|ras|tiff|tif)" };
