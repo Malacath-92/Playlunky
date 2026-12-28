@@ -6,6 +6,9 @@
 #include "util/format.h"
 #include "virtual_filesystem.h"
 
+#include <array>
+#include <utility>
+
 #include <zip_adaptor.h>
 
 DmPreviewMerger::DmPreviewMerger(const PlaylunkySettings& /*settings*/)
