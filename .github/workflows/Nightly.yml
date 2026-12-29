@@ -25,8 +25,8 @@ jobs:
       - name: Resolve SHAs
         id: get_shas
         run: |
-          CURRENT_SHA="${{ fromJson(steps.check_last_run.outputs.data).workflow_runs[0].head_sha }}"
-          LAST_SHA="${{ github.sha }}"
+          CURRENT_SHA="${{ github.sha }}"
+          LAST_SHA="${{ fromJson(steps.check_last_run.outputs.data).workflow_runs[0].head_sha }}"
 
           echo "current_sha=$CURRENT_SHA" >> "$GITHUB_OUTPUT"
           echo "last_sha=$LAST_SHA" >> "$GITHUB_OUTPUT"
@@ -39,8 +39,8 @@ jobs:
             echo "needs_rebuild=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - run: "echo Last nightly PL sha: ${{ steps.get_shas.outputs.last_sha }}"
-      - run: "echo Current PL sha: ${{ steps.get_shas.outputs.current_sha }}"
+      - run: "echo Last nightly PL SHA: ${{ steps.get_shas.outputs.last_sha }}"
+      - run: "echo Current PL SHA: ${{ steps.get_shas.outputs.current_sha }}"
 
     outputs:
       needs_rebuild: ${{ steps.eval.outputs.needs_rebuild }}
@@ -58,7 +58,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - uses: actions/cache/restore@v4
+      - name: Restore last OL SHA
+        uses: actions/cache/restore@v4
         with:
           path: .last-ol-sha
           key: nightly-ol-sha-${{ github.ref_name }}
@@ -70,7 +71,7 @@ jobs:
         id: get_shas
         run: |
           CURRENT_SHA="${{ fromJson(steps.ol_head.outputs.data).sha }}"
-          LAST_SHA=$(cat .last-sub-sha 2>/dev/null || echo "none")
+          LAST_SHA=$(cat .last-ol-sha 2>/dev/null || echo "none")
 
           echo "current_sha=$CURRENT_SHA" >> "$GITHUB_OUTPUT"
           echo "last_sha=$LAST_SHA" >> "$GITHUB_OUTPUT"
@@ -83,8 +84,8 @@ jobs:
             echo "needs_rebuild=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - run: "echo Current OL sha: ${{ steps.get_shas.outputs.current_sha }}"
-      - run: "echo Last nightly OL sha: ${{ steps.get_shas.outputs.last_sha }}"
+      - run: "echo Current OL SHA: ${{ steps.get_shas.outputs.current_sha }}"
+      - run: "echo Last nightly OL SHA: ${{ steps.get_shas.outputs.last_sha }}"
 
     outputs:
       needs_rebuild: ${{ steps.eval.outputs.needs_rebuild }}
@@ -182,12 +183,13 @@ jobs:
           name: nightly-artifact
           path: playlunky_nightly.zip
       
-      - name : Write OL sha
+      - name : Write OL SHA
         run: |
           cd submodules/overlunky 
           git rev-parse HEAD > "${{ github.workspace }}/.last-ol-sha"
 
-      - uses: actions/cache/save@v4
+      - name: Save last OL SHA
+        uses: actions/cache/save@v4
         with:
           path: .last-ol-sha
           key: nightly-ol-sha-${{ github.ref_name }}-${{ github.run_id }}
