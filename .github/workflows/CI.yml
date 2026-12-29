@@ -45,10 +45,6 @@ jobs:
           variant: ccache
           key: ${{ matrix.build_type }}-ccache
           verbose: 2
-          append-config: |
-            debug = true
-            debug_dir = ${{ github.workspace }}/ccache-debug
-            log_file = ${{ github.workspace }}/ccache.log
 
       - name: Configure
         id: configure
@@ -74,15 +70,3 @@ jobs:
         run: |
           cd build
           cmake --build . --config ${{matrix.build_type}}
-          
-      - name: Print ccache hash inputs
-        if: always()
-        shell: pwsh
-        run: |
-          $file = Get-ChildItem -Path "${{ github.workspace }}/ccache-debug" -Filter "*.ccache-input-text" -Recurse | Select-Object -First 1
-          Write-Host "=== $($file.FullName) ==="
-          Get-Content $file.FullName -Head 60
-
-      - name: Print unsupported compiler options
-        if: always()
-        run: grep -m 10 "Unsupported compiler option" ${{ github.workspace }}/ccache.log || true
