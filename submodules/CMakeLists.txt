@@ -57,7 +57,7 @@ set_property(
     SOURCE detours/src/uimports.cpp
     APPEND PROPERTY HEADER_FILE_ONLY true)
 
-target_compile_options(lib_detours PRIVATE /W4 /WX /Zi /MT /Gy /Gm- /Zl /Od)
+target_compile_options(lib_detours PRIVATE /W4 /WX /MT /Gy /Gm- /Zl)
 target_include_directories(lib_detours PUBLIC detours/src)
 
 # --------------------------------------------------
@@ -71,7 +71,7 @@ add_library(inih STATIC
 set_target_properties(inih PROPERTIES
     FOLDER "3rd_party")
 
-target_compile_options(inih PRIVATE /w /Zi /Gy /Gm- /Zl /Od)
+target_compile_options(inih PRIVATE /w /Gy /Gm- /Zl)
 target_include_directories(inih PUBLIC inih/cpp)
 
 # --------------------------------------------------
