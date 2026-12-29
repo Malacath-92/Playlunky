@@ -1,8 +1,13 @@
-cmake_minimum_required(VERSION 3.24)
+cmake_minimum_required(VERSION 3.25)
 
 # Used to fix building errors with conan libraries that haven't updated
 if(CMAKE_VERSION VERSION_GREATER_EQUAL "4.0")
     set(ENV{CMAKE_POLICY_VERSION_MINIMUM} 3.5)
+endif()
+
+# Globally force /Z7 if using ccache
+if(MSVC AND (CMAKE_C_COMPILER_LAUNCHER MATCHES "ccache" OR CMAKE_CXX_COMPILER_LAUNCHER MATCHES "ccache"))
+  set(CMAKE_MSVC_DEBUG_INFORMATION_FORMAT "$<$<CONFIG:Debug,RelWithDebInfo>:Embedded>")
 endif()
 
 # --------------------------------------------------
