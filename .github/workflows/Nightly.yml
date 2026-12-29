@@ -63,7 +63,7 @@ jobs:
           path: .last-ol-sha
           key: nightly-ol-sha-${{ github.ref_name }}
           restore-keys: |
-            nightly-ol-sha-${{ github.ref_name }}
+            nightly-ol-sha-${{ github.ref_name }}-
           enableCrossOsArchive: true
 
       - name: Resolve submodule SHAs
