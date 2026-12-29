@@ -14,11 +14,6 @@ jobs:
       matrix:
         build_type: [Debug, Release]
 
-    env:
-      CCACHE_DEBUG: "1"
-      CCACHE_DEBUGDIR: "${{ github.workspace }}/ccache-debug"
-      CCACHE_LOGFILE: "${{ github.workspace }}/ccache.log"
-
     steps:
       - uses: actions/checkout@v3
         with:
@@ -78,12 +73,3 @@ jobs:
         run: |
           cd build
           cmake --build . --config ${{matrix.build_type}}
-
-      - name: Upload ccache debug logs (on failure or always)
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: ccache-debug
-          path: |
-            ${{ github.workspace }}/ccache.log
-            ${{ github.workspace }}/ccache-debug/
