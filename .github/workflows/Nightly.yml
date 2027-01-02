@@ -35,12 +35,15 @@ jobs:
         run: |
           if [ "${{ steps.get_shas.outputs.current_sha }}" != "${{ steps.get_shas.outputs.last_sha }}" ]; then
             echo "needs_rebuild=true" >> "$GITHUB_OUTPUT"
+            echo "PL SHA mismatch..."
           else
             echo "needs_rebuild=false" >> "$GITHUB_OUTPUT"
+            echo "PL SHA match..."
           fi
 
       - run: "echo Last nightly PL SHA: ${{ steps.get_shas.outputs.last_sha }}"
       - run: "echo Current PL SHA: ${{ steps.get_shas.outputs.current_sha }}"
+      - run: "echo Check Result: ${{ steps.eval.outputs.needs_rebuild }}"
 
     outputs:
       needs_rebuild: ${{ steps.eval.outputs.needs_rebuild }}
@@ -80,12 +83,15 @@ jobs:
         run: |
           if [ "${{ steps.get_shas.outputs.current_sha }}" != "${{ steps.get_shas.outputs.last_sha }}" ]; then
             echo "needs_rebuild=true" >> "$GITHUB_OUTPUT"
+            echo "OL SHA mismatch..."
           else
             echo "needs_rebuild=false" >> "$GITHUB_OUTPUT"
+            echo "OL SHA match..."
           fi
 
       - run: "echo Current OL SHA: ${{ steps.get_shas.outputs.current_sha }}"
       - run: "echo Last nightly OL SHA: ${{ steps.get_shas.outputs.last_sha }}"
+      - run: "echo Check Result: ${{ steps.eval.outputs.needs_rebuild }}"
 
     outputs:
       needs_rebuild: ${{ steps.eval.outputs.needs_rebuild }}
