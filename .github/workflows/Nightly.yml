@@ -102,9 +102,10 @@ jobs:
     runs-on: windows-2022
 
     needs: [check_pl, check_ol]
-    if: github.event_name == 'workflow_dispatch' ||
-      needs.check_pl.outputs.needs_rebuild ||
-      needs.check_ol.outputs.needs_rebuild
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      needs.check_pl.outputs.needs_rebuild != 'false' ||
+      needs.check_ol.outputs.needs_rebuild != 'false'
 
     steps:
       - uses: actions/checkout@v3
